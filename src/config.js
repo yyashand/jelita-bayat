@@ -1,0 +1,1 @@
+export const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbypMvArhvDCCt0hEyacM8N_sOvesHbcVh3kRmxnJsOFbN-CU8EJFn9PDDcUR07tfopg/exec'
