@@ -30,23 +30,24 @@ function LoginForm({ onSubmit }) {
         className="absolute inset-0 w-full h-full object-cover"
       />
 
-      <form
-        className="
-          relative
-          z-10
-          w-[38%]
-          min-w-105
-          max-w-155
-          bg-[#faf3dd]
-          border-4
-          border-[#498021]
-          rounded-3xl
-          p-8
-          pt-12
-          text-center
-          shadow-xl
+     <form
+      onSubmit={handleSubmit}
+      className="
+        relative
+        z-10
+        w-[38%]
+        min-w-[420px]
+        max-w-[620px]
+        bg-[#faf3dd]
+        border-4
+        border-[#498021]
+        rounded-3xl
+        p-8
+        pt-12
+        text-center
+        shadow-xl
       "
-      >
+    >
 
         <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-[#498021] rounded-full border-4 border-white shadow-lg flex items-center justify-center">
             <img src={topIcon} alt="Icon" className="w-10 h-10 object-contain"/>
