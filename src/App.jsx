@@ -10,12 +10,7 @@ import OrderQuizCard from './components/OrderQuizCard'
 import StoryQuizCard from './components/StoryQuizCard'
 import PatternQuizCard from './components/PatternQuizCard'
 import { POS } from './data/posData'
-import {
-  generatePos1Questions,
-  generatePos2Questions,
-  generatePos3Questions,
-  generatePos4Questions,
-} from './data/quiz-data'
+import {generatePos1Questions, generatePos2Questions, generatePos3Questions, generatePos4Questions,} from './data/quiz-data'
 import bgMath from './assets/intro/intro-bg.png'
 import bgOrder from './assets/intro/intro-bg.png'
 import bgStory from './assets/intro/intro-bg.png'
@@ -44,12 +39,13 @@ function App() {
   }
 
   const handleIntroFinish = () => {
-    if (currentPos === 0) setQuizQuestions(generatePos1Questions(5))
-    if (currentPos === 1) setQuizQuestions(generatePos2Questions(5))
-    if (currentPos === 2) setQuizQuestions(generatePos3Questions())
-    if (currentPos === 3) setQuizQuestions(generatePos4Questions())
-    setScreen('quiz')
-  }
+  if (currentPos === 0) setQuizQuestions(generatePos4Questions())     // Batik
+  if (currentPos === 1) setQuizQuestions(generatePos1Questions(5))    // Gerabah
+  if (currentPos === 2) setQuizQuestions(generatePos2Questions(5))    // Bukit
+  if (currentPos === 3) setQuizQuestions(generatePos3Questions())     // Rowo
+
+  setScreen('quiz')
+}
 
   const handleQuizFinish = (correctCount, passed, totalQuestions) => {
     const attemptIndex = attempts[currentPos]
@@ -95,69 +91,95 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {screen === 'menu' && <MainMenu onStart={() => setScreen('login')} />}
-      {screen === 'login' && <LoginForm onSubmit={handleLogin} />}
-      {screen === 'map' && (
-        <GameMap scores={scores} passedPos={passedPos} onEnterPos={handleEnterPos} />
-      )}
-      {screen === 'intro' && (
-        <PosIntro
-          pos={POS[currentPos]}
-          posNumber={currentPos + 1}
-          onFinish={handleIntroFinish}
-        />
-      )}
-      {screen === 'quiz' && currentPos === 0 && (
-        <Quiz
-          key={currentPos}
-          questions={quizQuestions}
-          quizTitle={POS[0].quizTitle}
-          QuestionComponent={MathQuizCard}
-          bgImage={bgMath}
-          onFinish={handleQuizFinish}
-        />
-      )}
-      {screen === 'quiz' && currentPos === 1 && (
-        <Quiz
-          key={currentPos}
-          questions={quizQuestions}
-          quizTitle={POS[1].quizTitle}
-          QuestionComponent={OrderQuizCard}
-          bgImage={bgOrder}
-          onFinish={handleQuizFinish}
-        />
-      )}
-      {screen === 'quiz' && currentPos === 2 && (
-        <Quiz
-          key={currentPos}
-          questions={quizQuestions}
-          quizTitle={POS[2].quizTitle}
-          QuestionComponent={StoryQuizCard}
-          bgImage={bgStory}
-          onFinish={handleQuizFinish}
-        />
-      )}
-      {screen === 'quiz' && currentPos === 3 && (
-        <Quiz
-          key={currentPos}
-          questions={quizQuestions}
-          quizTitle={POS[3].quizTitle}
-          QuestionComponent={PatternQuizCard}
-          bgImage={bgPattern}
-          onFinish={handleQuizFinish}
-        />
-      )}
-      {screen === 'reward' && (
-        <RewardScreen
-          player={player}
-          scores={scores}
-          pointsEarned={pointsEarned}
-          attempts={attempts}
-          elapsedSeconds={startTime ? Math.floor((Date.now() - startTime) / 1000) : 0}
-          onRestart={handleRestart}
-        />
-      )}
+    <div className="w-screen h-screen bg-black flex items-center justify-center overflow-hidden">
+      <div
+        className="
+          relative
+          aspect-video
+          h-[min(100vh,56.25vw)]
+          overflow-hidden
+          bg-black
+        "
+      >
+        {screen === 'menu' && (
+          <MainMenu onStart={() => setScreen('login')} />
+        )}
+
+        {screen === 'login' && (
+          <LoginForm onSubmit={handleLogin} />
+        )}
+
+        {screen === 'map' && (
+          <GameMap
+            scores={scores}
+            passedPos={passedPos}
+            onEnterPos={handleEnterPos}
+          />
+        )}
+
+        {screen === 'intro' && (
+          <PosIntro
+            pos={POS[currentPos]}
+            posNumber={currentPos + 1}
+            onFinish={handleIntroFinish}
+          />
+        )}
+
+        {screen === 'quiz' && currentPos === 0 && (
+          <Quiz
+            questions={quizQuestions}
+            quizTitle={POS[0].quizTitle}
+            QuestionComponent={PatternQuizCard}
+            bgImage={bgPattern}
+            onFinish={handleQuizFinish}
+          />
+        )}
+
+        {screen === 'quiz' && currentPos === 1 && (
+          <Quiz
+            questions={quizQuestions}
+            quizTitle={POS[1].quizTitle}
+            QuestionComponent={MathQuizCard}
+            bgImage={bgMath}
+            onFinish={handleQuizFinish}
+          />
+        )}
+
+        {screen === 'quiz' && currentPos === 2 && (
+          <Quiz
+            questions={quizQuestions}
+            quizTitle={POS[2].quizTitle}
+            QuestionComponent={OrderQuizCard}
+            bgImage={bgOrder}
+            onFinish={handleQuizFinish}
+          />
+        )}
+
+        {screen === 'quiz' && currentPos === 3 && (
+          <Quiz
+            questions={quizQuestions}
+            quizTitle={POS[3].quizTitle}
+            QuestionComponent={StoryQuizCard}
+            bgImage={bgStory}
+            onFinish={handleQuizFinish}
+          />
+        )}
+
+        {screen === 'reward' && (
+          <RewardScreen
+            player={player}
+            scores={scores}
+            pointsEarned={pointsEarned}
+            attempts={attempts}
+            elapsedSeconds={
+              startTime
+                ? Math.floor((Date.now() - startTime) / 1000)
+                : 0
+            }
+            onRestart={handleRestart}
+          />
+        )}
+      </div>
     </div>
   )
 }

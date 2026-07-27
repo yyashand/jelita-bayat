@@ -8,8 +8,7 @@ function MainMenu({ onStart }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
-    <div className="w-full h-screen flex items-center justify-center bg-black">
-      <div className="w-screen h-screen relative overflow-hidden">
+    <div className="relative w-full h-full overflow-hidden">
         
         <img
           src={bgImage}
@@ -35,7 +34,6 @@ function MainMenu({ onStart }) {
             className="w-full"
           />
         </button>
-      </div>
     </div>
   )
 }

@@ -11,7 +11,12 @@ import charIdle from '../assets/maps/character-idle.png'
 import charWalk1 from '../assets/maps/character-walk-1.png'
 import charWalk2 from '../assets/maps/character-walk-2.png'
 
-const POS_BUTTONS = [pos1Btn, pos2Btn, pos3Btn, pos4Btn]
+const POS_BUTTONS = [
+  pos4Btn, // Batik
+  pos1Btn, // Gerabah
+  pos2Btn, // Bukit
+  pos3Btn, // Rowo
+]
 const NEAR_DISTANCE = 12 // seberapa dekat (dalam %) baru dianggap "sampai"
 
 function GameMap({ scores, passedPos, onEnterPos }) {

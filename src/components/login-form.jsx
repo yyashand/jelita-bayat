@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import bgImage from '../assets/main-menu/main-menu_bg.png'
+import bgImage from '../assets/intro/intro-bg.png'
 import iconUser from '../assets/login/login_icon-name.png'
 import iconSchool from '../assets/login/login_icon-school.png'
 import buttonImage from '../assets/login/login_button.png'
@@ -22,7 +22,7 @@ function LoginForm({ onSubmit }) {
   }
 
   return (
-    <div className="relative w-full h-screen flex items-center justify-center">
+    <div className="relative w-full h-full flex items-center justify-center">
 
       <img
         src={bgImage}
@@ -31,8 +31,21 @@ function LoginForm({ onSubmit }) {
       />
 
       <form
-        onSubmit={handleSubmit}
-        className="relative z-10 w-full max-w-md bg-[#faf3dd] border-4 border-[#498021] rounded-3xl p-8 pt-12 text-center shadow-xl"
+        className="
+          relative
+          z-10
+          w-[38%]
+          min-w-105
+          max-w-155
+          bg-[#faf3dd]
+          border-4
+          border-[#498021]
+          rounded-3xl
+          p-8
+          pt-12
+          text-center
+          shadow-xl
+      "
       >
 
         <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-[#498021] rounded-full border-4 border-white shadow-lg flex items-center justify-center">
@@ -80,7 +93,7 @@ function LoginForm({ onSubmit }) {
           type="submit"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="mt-4 w-32 transition-transform duration-150 hover:scale-105"
+          className="mt-4 w-[32%] mx-auto transition-transform duration-150 hover:scale-105"
         >
           <img
             src={isHovered ? buttonHoverImage : buttonImage}
