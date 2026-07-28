@@ -10,7 +10,7 @@ export const POS = [
     x: 29,
     y: 80,
     foto: pos4Foto,
-    caption: 'Desa Wisata Jarum yang terletak di Kecamatan Bayat, Kabupaten Klaten, Jawa Tengah, merupakan sentra industri kerajinan batik tulis legendaris yang telah eksis sejak era 1960-an. Desa ini menjadi salah satu pilar utama pelestari budaya batik di kawasan Solo Raya dan telah ditetapkan secara resmi sebagai destinasi desa wisata berprestasi.',
+    caption: 'Batik Tulis Kebon Indah berasal dari Desa Kebon, Kecamatan Bayat, Kabupaten Klaten, Jawa Tengah. Produk kerajinan ini sangat terkenal dengan penggunaan pewarna alami (seperti kayu mahoni, indigofera, dan jolawe) serta motifnya yang terinspirasi dari alam sekitar dan kearifan lokal.',
     quizTitle: 'Pola dan Bentuk',
   },
   {
